@@ -32,13 +32,13 @@ export default function App() {
       />
 
       {/* Audio Control Anchor — Matches top-right structural styling rules */}
-      <button
+      {/*<button
         onClick={() => setIsMuted(!isMuted)}
         className="absolute top-4 right-4 md:top-6 md:right-6 z-50 flex items-center justify-center p-2.5 border-[1.5px] border-charcoal rounded-[20px] bg-cream-paper/80 backdrop-blur-sm shadow-subtle hover:bg-white transition-colors text-charcoal"
         aria-label={isMuted ? "Unmute music" : "Mute music"}
       >
         {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-      </button>
+      </button>*/}
 
       <div className="relative flex w-full justify-center z-10 h-[65dvh] md:h-[520px] min-h-[350px] max-h-[550px]">
         {/* Notebook Main Container */}

@@ -16,7 +16,7 @@ export function NotebookCover({ onOpen }: { onOpen: () => void }) {
       {/* Added pb-16 md:pb-24 to push the centered content upwards */}
       <div className="flex-1 flex flex-col justify-center items-center ml-4 relative pb-16 md:pb-24">
         <h1 className="text-center font-gelica text-[48px] md:text-[50px] leading-[1.1] text-cocoa-ink lowercase">
-          thought notebook
+          Safe Notebook
         </h1>
         <div className="mt-6 font-hand text-2xl text-marker-orange rotate-[-5deg]">
           to april acabo from clint

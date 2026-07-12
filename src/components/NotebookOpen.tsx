@@ -4,6 +4,7 @@ import { ChevronLeft, PenLine } from 'lucide-react';
 import { BOOKMARKS, MESSAGES } from '../data/bookmarks';
 import { TypewriterText } from './TypewriterText';
 import flowerImg from '../assets/Flower.webp';
+import writingSoundFile from '../assets/sounds/writing_sound.mp3';
 
 export function NotebookOpen({ 
   activePage, 
@@ -23,6 +24,26 @@ export function NotebookOpen({
   const activeBookmark = BOOKMARKS.find(b => b.id === activePage) || BOOKMARKS[0];
   const messages = MESSAGES[activePage] || [];
   const hasMoreMessages = shownIndices.length < messages.length;
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    audioRef.current = new Audio(writingSoundFile);
+    audioRef.current.loop = true;
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!audioRef.current) return;
+    if (isTyping) {
+      audioRef.current.play().catch(e => console.log('Audio play failed:', e));
+    } else {
+      audioRef.current.pause();
+    }
+  }, [isTyping]);
 
   // Clear lines and tracking history when switching pages
   useEffect(() => {
@@ -196,7 +217,7 @@ export function NotebookOpen({
         >
           <img src={flowerImg} alt="Decorative Flower" className="w-20 h-20 md:w-28 md:h-28 object-contain origin-bottom" />
           <div className="font-hand text-marker-orange text-sm md:text-base mt-1 -rotate-6 whitespace-nowrap">
-            heres a flower, dont forget to smile
+            heres another flower, dont forget to smile
           </div>
         </motion.div>
       </div>
