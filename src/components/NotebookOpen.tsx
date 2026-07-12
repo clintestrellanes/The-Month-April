@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ChevronLeft, PenLine } from 'lucide-react';
 import { BOOKMARKS, MESSAGES } from '../data/bookmarks';
 import { TypewriterText } from './TypewriterText';
+import flowerImg from '../assets/Flower.webp';
 
 export function NotebookOpen({ 
   activePage, 
@@ -16,16 +17,19 @@ export function NotebookOpen({
   const [lines, setLines] = useState<{ id: string, text: string }[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [shownIndices, setShownIndices] = useState<number[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const activeBookmark = BOOKMARKS.find(b => b.id === activePage) || BOOKMARKS[0];
   const messages = MESSAGES[activePage] || [];
+  const hasMoreMessages = shownIndices.length < messages.length;
 
-  // Clear lines when switching pages
+  // Clear lines and tracking history when switching pages
   useEffect(() => {
     setLines([]);
     setInputValue('');
     setIsTyping(false);
+    setShownIndices([]);
   }, [activePage]);
 
   // Auto scroll to bottom
@@ -36,20 +40,33 @@ export function NotebookOpen({
   }, [lines, isTyping]);
 
   const handleReveal = (index?: number) => {
-    if (isTyping) return; // Prevent triggering while already typing
+    if (isTyping) return;
     if (messages.length === 0) return;
 
-    let textToReveal = "";
+    let chosenIndex = -1;
+
     if (index !== undefined) {
-      // 1-based index (wrapping around if needed, but keeping it simple)
+      // Manual input selection
       const safeIndex = (index - 1) % messages.length;
-      textToReveal = messages[safeIndex >= 0 ? safeIndex : 0];
+      chosenIndex = safeIndex >= 0 ? safeIndex : 0;
     } else {
-      const randomIndex = Math.floor(Math.random() * messages.length);
-      textToReveal = messages[randomIndex];
+      // Random selection logic
+      const availableIndices = messages
+        .map((_, i) => i)
+        .filter(i => !shownIndices.includes(i));
+
+      if (availableIndices.length === 0) return; // Fallback if no messages left
+
+      const randomIndex = Math.floor(Math.random() * availableIndices.length);
+      chosenIndex = availableIndices[randomIndex];
     }
 
-    setLines(prev => [...prev, { id: Math.random().toString(), text: textToReveal }]);
+    // Add to tracking array if not already present
+    setShownIndices(prev => 
+      prev.includes(chosenIndex) ? prev : [...prev, chosenIndex]
+    );
+
+    setLines(prev => [...prev, { id: Math.random().toString(), text: messages[chosenIndex] }]);
     setIsTyping(true);
   };
 
@@ -136,8 +153,8 @@ export function NotebookOpen({
               </div>
             ))}
             
-            {/* Inline controls at the bottom */}
-            {!isTyping && (
+            {/* Inline controls at the bottom - Only visible if typing is done and messages remain */}
+            {!isTyping && hasMoreMessages && (
               <div className="min-h-[32px] font-hand text-[20px] md:text-[24px] flex items-center gap-2 mt-1">
                 <span className="shrink-0 text-marker-orange">-</span>
                 <button 
@@ -163,6 +180,25 @@ export function NotebookOpen({
         <div className="mt-4 font-geist text-xs text-charcoal/40 z-30">
           from clint's digital journal
         </div>
+
+        {/* Flower Animation */}
+        <motion.div
+           className="absolute bottom-4 right-4 md:right-8 flex flex-col items-center z-20 pointer-events-none"
+           initial={{ y: 150, opacity: 0, scale: 0.5, rotate: -15 }}
+           animate={{ y: 0, opacity: 1, scale: 1, rotate: 5 }}
+           transition={{ 
+             delay: 0.6, 
+             type: 'spring', 
+             stiffness: 100, 
+             damping: 12,
+             mass: 1.2
+           }}
+        >
+          <img src={flowerImg} alt="Decorative Flower" className="w-20 h-20 md:w-28 md:h-28 object-contain origin-bottom" />
+          <div className="font-hand text-marker-orange text-sm md:text-base mt-1 -rotate-6 whitespace-nowrap">
+            heres a flower, dont forget to smile
+          </div>
+        </motion.div>
       </div>
 
       {/* RIGHT PAGE - Index / Decor */}

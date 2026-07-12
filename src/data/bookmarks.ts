@@ -1,50 +1,49 @@
+import sadImg from '../assets/sad.webp';
+import painImg from '../assets/pain.webp';
+import loveImg from '../assets/love.webp';
+import worriedImg from '../assets/worried.webp';
+
 export const BOOKMARKS = [
-  { id: 'pain', label: "When you feel pain", color: 'var(--color-marker-orange)' },
-  { id: 'miss', label: "when you miss someone", color: 'var(--color-sky-sticker)' },
-  { id: 'tired', label: "when you're tired", color: 'var(--color-bubblegum-sticker)' },
-  { id: 'confused', label: "if you're confused", color: 'var(--color-sprout-sticker)' },
-  { id: 'worried', label: "if your worried", color: 'var(--color-burnt-sienna)' },
+  { id: 'sad', label: "if your sad", color: 'var(--color-marker-orange)', image: sadImg },
+  { id: 'pain', label: "if your in pain", color: 'var(--color-sky-sticker)', image: painImg },
+  { id: 'love', label: "confused about love", color: 'var(--color-bubblegum-sticker)', image: loveImg },
+  { id: 'worried', label: "worried", color: 'var(--color-sprout-sticker)', image: worriedImg },
 ];
 
 export const MESSAGES: Record<string, string[]> = {
+  sad: [
+    "take a long bath",
+    "listen to music",
+    "eat ice cream",
+    "wear favourite clothes",
+    "It is what it is_____",
+    "Failure is mandatory",
+    "Refuse to believe negative thoughts in my head",
+    "Emotions will pass by",
+  ],
   pain: [
-    "It's okay to hurt sometimes. Let it out.",
-    "This pain is temporary, but your strength is permanent.",
-    "Take a deep breath. I'm here for you, always.",
-    "You don't have to carry this alone.",
-    "Tears are words the heart can't express.",
-    "Healing takes time. Be gentle with yourself."
+    "not every feeling has meaning",
+    "Self love>",
   ],
-  miss: [
-    "I miss you too. More than words can say.",
-    "Look at the moon. We are under the same sky.",
-    "Distance means so little when someone means so much.",
-    "I'm just a text or call away.",
-    "Thinking of you right now, and always.",
-    "Every time I think of you, I smile."
+  love: [
+    "there will be no true meaning of love",
+    "your destiny is not meant to leave u",
+    "Don't think of what a relationship can do to you, instead what you can do to it",
+    "if you're sad about something find the right article or book to give you advice and videos you can relate",
+    "if a person wants you, it won't put you in a position where you will be hurt",
+    "People lose interest and that's a fact",
+    "Don't be obsessed, people don't like that. In order to not be obsessed, learn to live and enjoy by urself",
   ],
-  tired: [
-    "Rest your eyes. You've worked hard today.",
-    "It's okay to take a break and do absolutely nothing.",
-    "Sleep well, tomorrow is a new beginning.",
-    "You don't have to be productive all the time.",
-    "Close your eyes. Let the world spin without you for a bit.",
-    "Exhaustion is a sign that you gave it your all. Rest now."
-  ],
-  confused: [
-    "Take it one step at a time. No need to rush.",
-    "Trust your intuition. You know more than you think.",
-    "It's okay not to have all the answers right now.",
-    "Clarity will come when you give yourself some space.",
-    "Just do the next right thing.",
-    "Sometimes the best action is to pause and breathe."
-  ],
+  
   worried: [
-    "Everything will be okay in the end.",
-    "Worrying doesn't change tomorrow, it just ruins today.",
-    "You are capable of handling whatever comes your way.",
-    "Focus on what you can control. Let go of the rest.",
-    "I believe in you. You've got this.",
-    "Close your eyes and picture a calm sea. Let the worry drift away."
+    "Worrying is not gonna help",
+    "What comes, comes it will pass by",
+    "You can make mistakes, you're not perfect after all",
+    "You're not perfect",
+    "Best to accept everything than to regret something, just don't live to the expectations of others, it's your life after all",
+    "You must live like you're new to earth, you don't have to know everything",
+    "You're okay blud",
+    "Just focus on things you can control, and if it's many, don't pressure yourself, take a rest, even machines need to rest",
+    "You did well, with your knowledge you would've done the same",
   ]
 };
